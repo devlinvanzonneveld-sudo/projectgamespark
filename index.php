@@ -10,12 +10,7 @@ $games = $pdo->query("SELECT * FROM games ORDER BY id DESC")->fetchAll(PDO::FETC
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Game Reviews</title>
-    <style>
-        table, th, td {
-            border: 1px solid black;
-            border-collapse: collapse;
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -25,7 +20,6 @@ $games = $pdo->query("SELECT * FROM games ORDER BY id DESC")->fetchAll(PDO::FETC
 
     <table>
         <tr>
-            <th>ID</th>
             <th>Game</th>
             <th>Rating</th>
             <th>Review</th>
@@ -36,9 +30,8 @@ $games = $pdo->query("SELECT * FROM games ORDER BY id DESC")->fetchAll(PDO::FETC
         <?php endif; ?>
         <?php foreach ($games as $game): ?>
             <tr>
-                <td><?= $game["id"] ?></td>
                 <td><?= htmlspecialchars($game["titel"]) ?></td>
-                <td><?= $game["rating"] ?>/10</td>
+                <td><?= $game["rating"] ?>/5</td>
                 <td><?= nl2br(htmlspecialchars($game["review"])) ?></td>
                 <td>
                     <a href="edit.php?id=<?= $game["id"] ?>">Bewerken</a>
