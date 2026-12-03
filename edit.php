@@ -1,6 +1,6 @@
 <?php
 // UPDATE: bestaande review bewerken
-require "db.php";
+require "conn.php";
 
 // Opslaan als het formulier verstuurd is
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
@@ -50,7 +50,7 @@ if (!$game) {
     
     <?php
 // DELETE: review verwijderen (alleen via POST vanuit index.php)
-require "db.php";
+require "conn.php";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt = $pdo->prepare("DELETE FROM games WHERE id = ?");
