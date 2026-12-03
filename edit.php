@@ -22,6 +22,14 @@ if (!$game) {
     exit;
 }
 ?>
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Review bewerken</title>
+</head>
+<body>
 
     <h1>Review bewerken</h1>
 
@@ -47,16 +55,6 @@ if (!$game) {
             <a href="index.php">Annuleren</a>
         </p>
     </form>
-    
-    <?php
-// DELETE: review verwijderen (alleen via POST vanuit index.php)
-require "conn.php";
 
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $stmt = $pdo->prepare("DELETE FROM games WHERE id = ?");
-    $stmt->execute([(int)$_POST["id"]]);
-}
-
-header("Location: index.php");
-exit;
-
+</body>
+</html>
