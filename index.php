@@ -21,6 +21,8 @@ $games = $pdo->query("SELECT * FROM games ORDER BY id DESC")->fetchAll(PDO::FETC
 
     <h1>Game Reviews</h1>
 
+    <p><a href="GameSpark/">GameSpark-overzicht</a></p>
+
     <p><a href="create.php">Review toevoegen</a></p>
 
     <table>
