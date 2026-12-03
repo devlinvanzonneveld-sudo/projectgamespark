@@ -42,7 +42,7 @@ if (!$game) {
         </p>
         <p>
             <label>Rating (1-5):<br>
-                <input type="number" name="rating" min="1" max="10" required value="<?= $game["rating"] ?>">
+                <input type="number" name="rating" min="1" max="5" required value="<?= $game["rating"] ?>">
             </label>
         </p>
         <p>
