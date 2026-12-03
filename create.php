@@ -1,6 +1,6 @@
 <?php
 // CREATE: nieuwe review toevoegen
-require "conn.php";
+require "db.php";
 
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $stmt = $pdo->prepare("INSERT INTO games (titel, rating, review) VALUES (?, ?, ?)");
