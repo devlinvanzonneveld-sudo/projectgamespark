@@ -1,8 +1,127 @@
-* {
-    background-color: 071B2B;
+body {
+    background-color: #071B2B;
+    color: #EEEEEE;
+    font-family: Verdana, Arial, sans-serif;
+    margin: 30px;
 }
 
-table, th, td {
-    border: 1px solid black;
+h1 {
+    color: #B9E4E8;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+button {
+    background-color: #167D8D;
+    color: white;
+    border: 2px solid #167D8D;
+    padding: 8px 14px;
+    font-family: Verdana, Arial, sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+button:hover {
+    background-color: #B9E4E8;
+    border-color: #B9E4E8;
+    color: #071B2B;
+}
+
+table {
+    margin-top: 20px;
     border-collapse: collapse;
-}       
+    width: 600px;
+}
+
+th {
+    background-color: #167D8D;
+    color: white;
+    text-align: left;
+    padding: 10px;
+    border: 1px solid #B9E4E8;
+}
+
+td {
+    padding: 10px;
+    border: 1px solid #167D8D;
+}
+
+tr:hover td {
+    background-color: #0d2d42;
+}
+
+td button {
+    padding: 5px 10px;
+    font-size: 13px;
+}
+
+td button:last-child {
+    background-color: transparent;
+    border-color: #B9E4E8;
+    color: #B9E4E8;
+}
+
+td button:last-child:hover {
+    background-color: #B9E4E8;
+    color: #071B2B;
+}
+
+input, textarea {
+    background-color: #EEEEEE;
+    color: #071B2B;
+    border: 2px solid #167D8D;
+    padding: 6px;
+    font-family: Verdana, Arial, sans-serif;
+}
+
+/* tabel links, zijpaneel met alle reviews rechts */
+.layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 30px;
+}
+
+#zijpaneel {
+    display: none;
+    width: 320px;
+    margin-top: 20px;
+    padding: 15px;
+    border: 2px solid #167D8D;
+}
+
+#zijpaneel.open {
+    display: block;
+}
+
+#zijpaneel h2 {
+    color: #B9E4E8;
+    margin-top: 0;
+}
+
+.groep {
+    display: none;
+}
+
+.groep.open {
+    display: block;
+}
+
+.review-item {
+    border-top: 1px solid #167D8D;
+    padding: 10px 0;
+}
+
+/* knop "Reviews" naast de gemiddelde rating */
+.toonReviews {
+    margin-left: 8px;
+    padding: 4px 8px;
+    font-size: 12px;
+}
+
+.review-item p {
+    margin: 4px 0;
+}
+a {
+    text-decoration: none;
+    color: white;
+}

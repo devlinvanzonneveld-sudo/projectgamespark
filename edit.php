@@ -4,8 +4,8 @@ require "conn.php";
 
 // Opslaan als het formulier verstuurd is
 if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $stmt = $pdo->prepare("UPDATE games SET titel = ?, rating = ?, review = ? WHERE id = ?");
-    $stmt->execute([$_POST["titel"], (int)$_POST["rating"], $_POST["review"], (int)$_POST["id"]]);
+    $stmt = $pdo->prepare("UPDATE games SET titel = ?, platform = ?, rating = ?, review = ? WHERE id = ?");
+    $stmt->execute([$_POST["titel"], $_POST["platform"], (int)$_POST["rating"], $_POST["review"], (int)$_POST["id"]]);
 
     header("Location: index.php");
     exit;
@@ -21,6 +21,9 @@ if (!$game) {
     header("Location: index.php");
     exit;
 }
+
+// Het opgeslagen platform (leeg bij oude reviews zonder platform)
+$platform = $game["platform"] ?? "";
 ?>
 <!DOCTYPE html>
 <html lang="nl">
@@ -28,6 +31,7 @@ if (!$game) {
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Review bewerken</title>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
@@ -41,6 +45,12 @@ if (!$game) {
             </label>
         </p>
         <p>
+            <label>Platform:</label><br>
+            <input type="radio" name="platform" value="PS5" required <?= $platform === "PS5" ? "checked" : "" ?>> PS5<br>
+            <input type="radio" name="platform" value="PC" <?= $platform === "PC" ? "checked" : "" ?>> PC<br>
+            <input type="radio" name="platform" value="Xbox" <?= $platform === "Xbox" ? "checked" : "" ?>> Xbox
+        </p>
+        <p>
             <label>Rating (1-5):<br>
                 <input type="number" name="rating" min="1" max="5" required value="<?= $game["rating"] ?>">
             </label>
@@ -52,7 +62,7 @@ if (!$game) {
         </p>
         <p>
             <button type="submit">Opslaan</button>
-            <a href="index.php">Annuleren</a>
+            <button><a href="index.php">Annuleren</a></button>
         </p>
     </form>
 
